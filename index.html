@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Herrbach · Full-stack engineer</title>
+<meta name="description" content="Full-stack engineer in Seoul building AI products, payment systems and platforms that scale. Case studies from real production work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="wrap">
+<header class="top"><a class="name" href="./">Kevin Herrbach</a><nav><a href="#work">Work</a><a href="#shipped">Shipped</a><a href="#contact">Contact</a></nav></header>
+
+<div class="hero">
+<p class="eyebrow">Full-stack engineer · Seoul · Freelance, remote</p>
+<h1>I build AI products, and the <em>boring parts</em> that make them safe.</h1>
+<p class="lede">9 years shipping production software: payment systems, a serverless platform at 10,000 req/s, iOS apps, and LLM agents that do real work without being trusted blindly.</p>
+<ul class="proof">
+<li><b>10,000 req/s</b>KakaoTalk campaigns for Louis Vuitton, Celine and TAG Heuer, on AWS serverless</li>
+<li><b>4 providers</b>Stripe, Airwallex, Finix and NMI behind one card flow</li>
+<li><b>9 years</b>in production, 3 of them as a freelancer for French companies</li>
+</ul>
+<div class="btns">
+<a class="btn primary" href="mailto:herrbach.kevin@gmail.com">Email me</a>
+<a class="btn" href="cv-en.pdf">CV (EN)</a>
+<a class="btn" href="cv-fr.pdf">CV (FR)</a>
+</div>
+</div>
+
+<section id="work">
+<p class="eyebrow">Selected work</p>
+<h2>Case studies</h2>
+<ol class="cases">
+<li><a href="host-ai.html"><span class="n">01</span><h3>An AI that answers rental guests, and is never allowed to leak a door code</h3><span class="eyebrow">AI agent · Full-stack · 2026</span><p>Claude drafts replies for a Seoul host on a platform with no API. Door codes and passwords never reach the model.</p></a></li>
+<li><a href="night.html"><span class="n">02</span><h3>An overnight AI coworker that can&#x27;t push, can&#x27;t SSH, and reports at breakfast</h3><span class="eyebrow">AI agents · Developer tooling · 2026</span><p>Agents review PRs and work tickets while I sleep, in sandboxes where pushing and SSH are mechanically impossible.</p></a></li>
+<li><a href="payverse.html"><span class="n">03</span><h3>Replacing the payment gateway of a 10-year-old delivery platform without charging anyone twice</h3><span class="eyebrow">Payments · Backend · 2026</span><p>FirstData to PayVerse on a live food-delivery platform: 3DS, saved cards, refunds, and a database that refuses double charges.</p></a></li>
+<li><a href="asiance.html"><span class="n">04</span><h3>A KakaoTalk messaging SaaS for Louis Vuitton, Celine and TAG Heuer, built from scratch to 10,000 req/s</h3><span class="eyebrow">Serverless · Full-stack · 2022–2025</span><p>A Salesforce plugin and an AWS pipeline that sends KakaoTalk campaigns for luxury brands at 10,000 req/s.</p></a></li>
+<li><a href="legacy.html"><span class="n">05</span><h3>Making a 10-year-old PHP codebase safe to change</h3><span class="eyebrow">Legacy modernisation · Backend · 2026</span><p>15–20 password-in-URL HTTP crons turned into tested, locked CLI commands, without stopping the business.</p></a></li>
+<li class="small"><a href="tagada.html"><span class="n">06</span><h3>Card payments across four providers for a payment orchestration platform</h3><span class="eyebrow">Payments · Freelance · 2025–2026</span><p>One card flow (3DS, rebills, vault) behaving the same on Stripe, Airwallex, Finix and NMI.</p></a></li>
+</ol>
+</section>
+
+<section id="shipped">
+<p class="eyebrow">Side projects &amp; earlier work</p>
+<h2>Also shipped</h2>
+<div class="grid">
+<div class="card"><p class="eyebrow">Live · Static site + paid guide</p><h3>F-2-7 points calculator</h3><p>Visa points calculator for foreigners in Korea, with step-by-step guides and a paid PDF.</p><a href="https://kevin-h2r.github.io/f27/">kevin-h2r.github.io/f27 →</a></div>
+<div class="card"><p class="eyebrow">In progress · SwiftUI, Fastify, Postgres</p><h3>Topik</h3><p>Flashcards for the Korean TOPIK exam. FSRS spaced repetition on the server, Apple Sign In.</p></div>
+<div class="card"><p class="eyebrow">Open source · Expo, Supabase</p><h3>Strive</h3><p>Workout tracker for iOS and Android.</p><a href="https://github.com/Kevin-H2R/strive">github.com/Kevin-H2R/strive →</a></div>
+<div class="card"><p class="eyebrow">AVA Entertainment · 2021–2022</p><h3>Celebrity fan app</h3><p>Sole engineer. Rebuilt native iOS and Android apps in Flutter with 50% less code, plus Solidity contracts.</p></div>
+</div>
+</section>
+
+<section id="how">
+<p class="eyebrow">How I work</p>
+<h2>Defaults I bring to a team</h2>
+<ul class="how">
+<li><b>Failure cases first</b>Sequence diagrams for every branch before code, then a test per branch on anything that moves money.</li>
+<li><b>Rules in code, not in hope</b>What must never happen is enforced by the database or a guard, not by a prompt or a code comment.</li>
+<li><b>Docs people use</b>OpenAPI and Bruno collections so the next engineer can reproduce every path.</li>
+<li><b>AI agents daily</b>Claude Code in my workflow, with limited permissions and every output reviewed.</li>
+</ul>
+</section>
+
+<section id="contact" class="contact">
+<p class="eyebrow">Contact</p>
+<h2>Have a hard problem? Send it over.</h2>
+<p>Based in Seoul (KST). That overlaps with European mornings and US evenings. I invoice through my own Korean business.</p>
+<div class="btns">
+<a class="btn primary" href="mailto:herrbach.kevin@gmail.com">herrbach.kevin@gmail.com</a>
+<a class="btn" href="https://www.linkedin.com/in/kevinherrbach">LinkedIn</a>
+<a class="btn" href="https://github.com/Kevin-H2R">GitHub</a>
+</div>
+</section>
+
+<footer>© 2026 Kevin Herrbach · Built with plain HTML and CSS.</footer>
+</div></body></html>

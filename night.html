@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An overnight AI coworker that can&#x27;t push, can&#x27;t SSH, and reports at breakfast · Kevin Herrbach</title>
+<meta name="description" content="Agents review PRs and work tickets while I sleep, in sandboxes where pushing and SSH are mechanically impossible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="wrap">
+<header class="top"><a class="name" href="./">Kevin Herrbach</a><nav><a href="./#work">Work</a><a href="./#contact">Contact</a></nav></header>
+<div class="case-head">
+<p class="eyebrow">AI agents · Developer tooling · 2026</p>
+<h1>An overnight AI coworker that can&#x27;t push, can&#x27;t SSH, and reports at breakfast</h1>
+<p class="lede">Agents review PRs and work tickets while I sleep, in sandboxes where pushing and SSH are mechanically impossible.</p>
+<ul class="chips"><li>Bash</li><li>Python</li><li>Codex CLI / Claude Code</li><li>git worktrees</li><li>launchd</li><li>Jira + Bitbucket (read-only)</li></ul>
+</div>
+<article>
+<h2>Problem</h2>
+<p>At Shuttle I review PRs and work tickets on a 10-year-old PHP platform with 24,000+ commits. Daytime is meetings and reviews. AI coding agents are good enough to do a real first pass, but nobody wants one running loose on a production codebase with prod SSH keys on the same laptop.</p>
+<h2>What I built</h2>
+<p>A small system on my own machine:</p>
+<ol>
+<li><strong>Fetch.</strong> Every evening a job asks an agent to collect my open work from Jira and Bitbucket (read-only CLI) and write one task file per ticket or PR: business context in plain words, reviewer comments, pipeline status, suggested overnight work.</li>
+<li><strong>Pick.</strong> A local web page shows the backlog. I tick what should run tonight.</li>
+<li><strong>Run.</strong> A launchd job runs each ticked task in its own git worktree, branched from the PR&#39;s source branch, one agent at a time.</li>
+<li><strong>Report.</strong> Each run ends with a fixed-format report I read on my phone at breakfast: result, why it matters, findings with <code>path:line</code>, what was verified, open yes/no questions.</li>
+</ol>
+<h2>The hard part: safety that does not depend on the model obeying</h2>
+<p>The prompt says &quot;never push, never SSH&quot;. That is not enough, so the runner makes it mechanical:</p>
+<ul>
+<li><strong>No push possible.</strong> Every git process the agent starts sees <code>remote.origin.pushurl=/dev/null/no-push</code>, injected through environment config. Nothing leaves the laptop until I push it myself.</li>
+<li><strong>No server access.</strong> <code>ssh</code>, <code>scp</code>, <code>sftp</code>, <code>rsync</code> and the AWS session manager are shadowed on <code>PATH</code> by stubs that exit 1.</li>
+<li><strong>No shared state.</strong> Each task gets a throwaway worktree on a <code>night/*</code> branch; the agent never touches my working checkout.</li>
+<li><strong>Review tasks are read-only.</strong> The agent must read every changed file of the PR and report coverage as &quot;N of M files read&quot;. A low count means the review is not done.</li>
+</ul>
+<h2>Result</h2>
+<ul>
+<li>Early days: run on a handful of nights so far. Built to run every night; next step is feature tickets, not just reviews.</li>
+<li>Real outputs: full reviews of colleagues&#39; PRs, follow-up passes on my own PRs after reviewer comments, PayVerse edge-case investigations (webhook extra charge, receipt card).</li>
+<li>The same idea runs a second pipeline for freelance mission hunting: nightly fetch, score against my profile, draft cover letters for review.</li>
+</ul>
+<h2>Also: my own Claude Code skills</h2>
+<p>Small skills I wrote for my daily work: one drafts the daily standup from my git and Jira activity, one enforces the team&#39;s code style.</p>
+<h2>What it shows</h2>
+<p>I use AI agents the way I&#39;d use a junior teammate: clear task, clear format, limited permissions, and I review everything before it ships.</p>
+
+
+</article>
+<a class="next" href="payverse.html"><span class="eyebrow">Next case study →</span><h3>Replacing the payment gateway of a 10-year-old delivery platform without charging anyone twice</h3></a>
+<footer>Kevin Herrbach · Seoul · <a href="mailto:herrbach.kevin@gmail.com">herrbach.kevin@gmail.com</a></footer>
+</div></body></html>

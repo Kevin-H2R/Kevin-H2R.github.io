@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing the payment gateway of a 10-year-old delivery platform without charging anyone twice · Kevin Herrbach</title>
+<meta name="description" content="FirstData to PayVerse on a live food-delivery platform: 3DS, saved cards, refunds, and a database that refuses double charges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="wrap">
+<header class="top"><a class="name" href="./">Kevin Herrbach</a><nav><a href="./#work">Work</a><a href="./#contact">Contact</a></nav></header>
+<div class="case-head">
+<p class="eyebrow">Payments · Backend · 2026</p>
+<h1>Replacing the payment gateway of a 10-year-old delivery platform without charging anyone twice</h1>
+<p class="lede">FirstData to PayVerse on a live food-delivery platform: 3DS, saved cards, refunds, and a database that refuses double charges.</p>
+<ul class="chips"><li>PHP (CodeIgniter + Eloquent service layer)</li><li>MySQL</li><li>PHPUnit</li><li>Bruno</li><li>OpenAPI</li><li>cron/CLI commands</li></ul>
+</div>
+<article>
+<h2>Problem</h2>
+<p>Shuttle is a food-delivery platform in Korea: customer website, mobile apps, vendor and admin tools, one PHP codebase started in 2015 with 24,000+ commits. Card payments ran on FirstData. The business moved to PayVerse, a Korean gateway. Every way of paying had to move: new card through the hosted form, 3DS, saved cards, digital wallets, payment requests sent to customers, refunds.</p>
+<h2>Constraints</h2>
+<ul>
+<li><strong>Money moves in two systems that disagree.</strong> The browser, the webhook and our database each learn about a payment at different times. Customers close tabs mid-3DS, double-tap &quot;pay&quot;, lose network on the phone.</li>
+<li><strong>Old cards keep working.</strong> Customers had saved FirstData cards. Switching them all off on one day was not acceptable.</li>
+<li><strong>No downtime, no rewrite.</strong> Live platform, real orders every minute, legacy code around every payment path.</li>
+<li><strong>Strict crypto.</strong> SHA-512 request signing, AES-128-CBC card field encryption, billkeys (card tokens) instead of card numbers.</li>
+</ul>
+<h2>What I did</h2>
+<p>I led the integration end to end: ~100 commits on the main ticket plus sub-tickets, from the first offline proof of concept (crypto self-check script, two flows) to production.</p>
+<ul>
+<li><strong>One state machine per payment attempt.</strong> Every attempt is a <code>payverse_transaction</code> row with explicit states: INITIATED, PROCESSING, SUCCESS, FAILED, DECLINE, SUPERSEDED, EXPIRED, ORPHANED, REFUNDED. Every entry point (start payment, browser return, webhook, order creation, crons) is written as &quot;given the latest row, what is allowed now&quot;.</li>
+<li><strong>Never charge twice.</strong> Before calling PayVerse, the cart row is locked (<code>SELECT … FOR UPDATE</code>) so two taps serialise. One transaction per order and per payment request, enforced in the database. If money was already taken but the order was never created (crash, closed tab), the next attempt reuses that payment instead of charging again.</li>
+<li><strong>Abandoned and late payments.</strong> A window abandoned mid-3DS is superseded, not left locking the cart. If PayVerse still approves the old one later, the webhook marks it ORPHANED and a CLI command refunds it automatically. Before expiring a session, the backend asks PayVerse for its real status instead of guessing.</li>
+<li><strong>Settle window.</strong> After the browser returns, the backend polls PayVerse every 5 s for up to 30 s so the customer sees a real result, not &quot;pending&quot;. If PayVerse is unreachable the API answers 503 instead of pretending the payment is pending.</li>
+<li><strong>Audit trail.</strong> An append-only event table records every exchange with PayVerse, with secrets redacted, so support can answer &quot;what happened to this payment&quot; without reading logs.</li>
+<li><strong>Migration window.</strong> A site setting sets a FirstData cutoff date. Until then, old cards are listed next to PayVerse cards and still work. After it, they are refused cleanly.</li>
+</ul>
+<h2>The hard part</h2>
+<p>Not the API calls. The cases in between: a webhook arriving before the browser returns, a coupon changing the amount mid-session, an app restart in the middle of 3DS, a second tap 200 ms after the first. I wrote them down first as sequence diagrams (one per flow, every branch numbered), reviewed them with the team, then implemented each branch with a test, including a race-condition test on concurrent payment requests.</p>
+<h2>Result</h2>
+<ul>
+<li>Production merchant IDs tested end to end on 2026-11-26; release in progress. <!-- update when live --></li>
+<li>Every flow documented: Mermaid sequence diagrams, OpenAPI descriptions, Bruno request collections the team uses to reproduce each path.</li>
+</ul>
+<h2>What it shows</h2>
+<p>Payments are a distributed-systems problem dressed up as an API integration. I design for the failure cases first, make the database enforce what must never happen, and leave documentation the next engineer can follow.</p>
+
+
+</article>
+<a class="next" href="asiance.html"><span class="eyebrow">Next case study →</span><h3>A KakaoTalk messaging SaaS for Louis Vuitton, Celine and TAG Heuer, built from scratch to 10,000 req/s</h3></a>
+<footer>Kevin Herrbach · Seoul · <a href="mailto:herrbach.kevin@gmail.com">herrbach.kevin@gmail.com</a></footer>
+</div></body></html>

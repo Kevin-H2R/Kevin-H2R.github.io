@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card payments across four providers for a payment orchestration platform · Kevin Herrbach</title>
+<meta name="description" content="One card flow (3DS, rebills, vault) behaving the same on Stripe, Airwallex, Finix and NMI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="wrap">
+<header class="top"><a class="name" href="./">Kevin Herrbach</a><nav><a href="./#work">Work</a><a href="./#contact">Contact</a></nav></header>
+<div class="case-head">
+<p class="eyebrow">Payments · Freelance · 2025–2026</p>
+<h1>Card payments across four providers for a payment orchestration platform</h1>
+<p class="lede">One card flow (3DS, rebills, vault) behaving the same on Stripe, Airwallex, Finix and NMI.</p>
+<ul class="chips"><li>Node.js</li><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Drizzle</li><li>Inngest</li><li>Vercel</li><li>Stripe</li><li>Airwallex</li><li>Finix</li><li>NMI</li><li>Basis Theory</li></ul>
+</div>
+<article>
+<h2>Context</h2>
+<p>Six-month freelance mission (remote from Seoul) for Tagada, a French company building a payment orchestration platform: one API in front of several payment providers (Stripe, Airwallex, Finix, NMI), so merchants can route, retry and rebill across them.</p>
+<h2>Problem</h2>
+<p>Every provider handles 3DS, saved cards and recurring charges differently. Merchants need one behaviour on top of all of them, and card data that is not locked into any single provider.</p>
+<h2>What I did</h2>
+<ul>
+<li><strong>White-label card tokenization proxy</strong> on Basis Theory, so card data never touches the merchant&#39;s servers and the vault is not tied to one provider.</li>
+<li><strong>Card payment flows</strong> across providers: 3DS, merchant-initiated transactions (MIT), rebill, vault tokenization, idempotency.</li>
+<li><strong>Card-brand blocking</strong> for merchants who must refuse some networks.</li>
+</ul>
+<h2>Result</h2>
+<ul>
+<li>One card flow (3DS, MIT, rebill, vault) with the same behaviour on Stripe, Airwallex, Finix and NMI.</li>
+<li>Card data held in a provider-independent vault, not locked into any one provider.</li>
+</ul>
+<h2>What it shows</h2>
+<p>Recurring billing fails quietly. I find where the money leaks and close it, across several providers at once.</p>
+
+
+</article>
+<a class="next" href="host-ai.html"><span class="eyebrow">Next case study →</span><h3>An AI that answers rental guests, and is never allowed to leak a door code</h3></a>
+<footer>Kevin Herrbach · Seoul · <a href="mailto:herrbach.kevin@gmail.com">herrbach.kevin@gmail.com</a></footer>
+</div></body></html>

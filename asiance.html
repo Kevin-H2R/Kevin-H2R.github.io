@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A KakaoTalk messaging SaaS for Louis Vuitton, Celine and TAG Heuer, built from scratch to 10,000 req/s · Kevin Herrbach</title>
+<meta name="description" content="A Salesforce plugin and an AWS pipeline that sends KakaoTalk campaigns for luxury brands at 10,000 req/s.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="wrap">
+<header class="top"><a class="name" href="./">Kevin Herrbach</a><nav><a href="./#work">Work</a><a href="./#contact">Contact</a></nav></header>
+<div class="case-head">
+<p class="eyebrow">Serverless · Full-stack · 2022–2025</p>
+<h1>A KakaoTalk messaging SaaS for Louis Vuitton, Celine and TAG Heuer, built from scratch to 10,000 req/s</h1>
+<p class="lede">A Salesforce plugin and an AWS pipeline that sends KakaoTalk campaigns for luxury brands at 10,000 req/s.</p>
+<ul class="chips"><li>AWS SAM</li><li>API Gateway</li><li>Lambda</li><li>DynamoDB</li><li>SQS</li><li>S3</li><li>Glue</li><li>Athena</li><li>Cognito</li><li>Okta</li><li>React</li><li>TypeScript</li></ul>
+</div>
+<article>
+<h2>Context</h2>
+<p>At Asiance Korea I built a SaaS product from an empty repository to a platform used by luxury brands: Louis Vuitton, Celine, TAG Heuer. I worked directly with the CTO of LVMH Asia and the GM of Puig.</p>
+<h2>Problem</h2>
+<p>Luxury brands run their customer relationships in Salesforce, but their Korean customers live on KakaoTalk. The product closed that gap: a Salesforce plugin sends a filtered customer list to our AWS platform, which delivers the KakaoTalk messages. One campaign means thousands of messages at once, so the backend had to absorb sudden bursts without dropping or duplicating any.</p>
+<h2>What I did</h2>
+<ul>
+<li><strong>Serverless backend that scales on its own.</strong> API Gateway + Lambda + DynamoDB, with SQS absorbing peaks, all in SAM templates. Scaled to 10,000 requests per second with 99%+ availability.</li>
+<li><strong>Salesforce plugin → AWS pipeline.</strong> The plugin pushes the filtered customer list; the platform queues it and sends at up to 10,000 requests per second.</li>
+<li><strong>Brand dashboard.</strong> React/TypeScript: delivery stats for every campaign, and a template designer for the messages.</li>
+<li><strong>Data lake.</strong> S3 + Glue + Athena so analytics queries never hit the production tables.</li>
+<li><strong>Enterprise SSO.</strong> Okta and Cognito, so brand employees log in with their company accounts.</li>
+</ul>
+<h2>Result</h2>
+<ul>
+<li>10,000 req/s, 99%+ availability, sold to three luxury brands.</li>
+</ul>
+<h2>What it shows</h2>
+<p>I can design for scale before it arrives, keep cost proportional to traffic, and sit in a room with enterprise clients.</p>
+
+
+</article>
+<a class="next" href="legacy.html"><span class="eyebrow">Next case study →</span><h3>Making a 10-year-old PHP codebase safe to change</h3></a>
+<footer>Kevin Herrbach · Seoul · <a href="mailto:herrbach.kevin@gmail.com">herrbach.kevin@gmail.com</a></footer>
+</div></body></html>
