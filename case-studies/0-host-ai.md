@@ -9,6 +9,8 @@ stack: TypeScript, Claude API (structured output, prompt caching), Playwright, S
 
 A friend runs several short-term rentals in Seoul on 33m2, a Korean rental platform. Answering guests is a full-time job: "where is the toilet paper", "is the room free next month", "what's the door code". She had tried copy-pasting into a chatbot and said it was not enough: "otherwise I would just hire a manager". It had to work without her.
 
+**[Try the interactive demo →](demo.html)** Fake guests, real guard logic.
+
 ## Constraints
 
 - **No API.** The platform has no public API, and asking them for a partnership got no answer. The only way in is the website she already uses.
